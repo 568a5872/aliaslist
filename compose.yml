@@ -1,0 +1,26 @@
+services:
+  aliaslist:
+    build: .
+    image: aliaslist:latest
+    container_name: aliaslist
+    restart: unless-stopped
+    # データYAML（./data）を書き込むユーザー。ホスト側のuid/gidに合わせる。
+    user: "1000:1000"
+    ports:
+      - "8080:8080"
+    environment:
+      # 新規候補のドメイン。
+      EMAIL_DOMAIN: "${EMAIL_DOMAIN:-example.com}"
+      # サブパス配下に置く場合のベースパス（例: /aliaslist）。空ならルート。
+      BASE_PATH: "${BASE_PATH:-}"
+      # データYAMLのパス（コンテナ内）。/data 配下を指定する。
+      DATA_FILE: "${DATA_FILE:-/data/data.yaml}"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

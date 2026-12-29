@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aliaslist — メールアドレス管理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>aliaslist</h1>
+    <p class="sub">登録済みメールアドレスの確認とコピー</p>
+  </div>
+  <a class="button-link" href="#register">＋ 新規登録</a>
+</header>
+
+<main>
+  <section class="card list-card">
+    <div class="search-bar">
+      <input id="search" type="search" placeholder="サービス名・アドレス・メモで検索（ / キーで移動、Enterで先頭をコピー）" autocomplete="off">
+      <select id="sort" title="並び順">
+        <option value="updated">更新順</option>
+        <option value="service">サービス名順</option>
+      </select>
+    </div>
+    <p class="hint list-hint">登録済み <span id="count"></span> — アドレス自体をクリックしてもコピーできます</p>
+    <div id="entries"></div>
+    <p id="empty" class="hint" hidden>該当する登録がありません。</p>
+  </section>
+
+  <section class="card" id="register">
+    <h2 id="form-title">新規登録</h2>
+    <form id="entry-form">
+      <label>サービス名
+        <input id="service" type="text" required maxlength="100" placeholder="例: Example Service" autocomplete="off">
+      </label>
+      <label>メールアドレス
+        <span class="row">
+          <input id="email" type="email" required maxlength="254" autocomplete="off" spellcheck="false">
+          <button type="button" id="regenerate" title="新しい候補を生成">再生成</button>
+          <button type="button" id="copy-email" title="候補をコピー">コピー</button>
+        </span>
+        <span class="hint">新規候補は <code>&lt;UUID v4&gt;@<span id="domain-label"></span></code> 形式で自動生成されます。既存アドレスの手入力も可能です。</span>
+      </label>
+      <label>メモ
+        <textarea id="memo" rows="3" maxlength="2000" placeholder="用途、登録日、注意点など"></textarea>
+      </label>
+      <div class="row">
+        <button type="submit" id="submit" class="primary">登録</button>
+        <button type="button" id="cancel-edit" hidden>編集をやめる</button>
+      </div>
+    </form>
+  </section>
+
+
+</main>
+
+<dialog id="delete-dialog">
+  <form method="dialog" id="delete-form">
+    <h2 id="delete-title">削除の確認</h2>
+    <p><strong id="delete-service"></strong></p>
+    <p><code id="delete-email"></code></p>
+    <p class="hint" id="delete-note">削除すると復元できません。</p>
+    <label>確認のため、このメールアドレスを入力してください
+      <input id="delete-confirm-input" type="text" autocomplete="off" spellcheck="false" placeholder="メールアドレスを入力">
+    </label>
+    <div class="row">
+      <button type="button" id="delete-cancel">キャンセル</button>
+      <button type="submit" id="delete-submit" class="danger-solid" disabled>削除する</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="message" role="status"><span id="message-text"></span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
